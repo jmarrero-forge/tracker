@@ -1,0 +1,17 @@
+# Diagnostic for #177 (do not merge): the review call under a push event.
+name: review-probe
+on:
+  push:
+    branches: [bot/review-startup-probe]
+permissions: {}
+jobs:
+  review:
+    if: vars.AGENT_REVIEW != ''
+    uses: jmarrero-forge/actions/.github/workflows/cgwalters-review.yml@98bdcfe413c491a142c83378797b5d7cab4afa5c
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+      actions: read
+      id-token: write
+      statuses: write
