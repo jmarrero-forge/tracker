@@ -14,8 +14,8 @@ sources:
     sha: 3574c9e2aa507a3f0150fb44e8bd028901da6c21
   - repo: ostreedev/ostree
     path: docs/contributing-tutorial.md
-    sha: 0bcf8feb5f35b9683eb2ef2cc6c812cbe0c0bb78
-checked: 2026-11-24 by a coordinator subagent (sources, policy-named files, main's protection and rulesets, and checks on 8 recent PR heads re-read against GitHub)
+    sha: 06cbd2bf946b28cff3f0c43b3d27e81e925b532e
+checked: 2026-12-18 by an implement run (all sources re-read at main bd22dfe4a163; only docs/contributing-tutorial.md changed, adding SUSE build-dependency commands in e41f84ca; no new policy-named files; the dco evidence is the 2026-11-24 check's)
 rebase: any
 ---
 
