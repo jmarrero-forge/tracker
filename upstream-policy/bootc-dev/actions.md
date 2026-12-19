@@ -19,6 +19,9 @@ sources:
     path: .github/agents/agentic-workflows.md
     sha: 08c6d9a24f466b691812c0f218cafb2e57f184fd
   - repo: bootc-dev/actions
+    path: .github/skills/agentic-workflows/SKILL.md
+    sha: 4c983cc5ac53e0ba91df8c86749d638b67d9c675
+  - repo: bootc-dev/actions
     path: .gemini
     sha: e74adbff6981febb684371fcd5c9a26add88638f
   - repo: bootc-dev/actions
@@ -27,13 +30,22 @@ sources:
   - repo: bootc-dev/actions
     path: REVIEW.md
     sha: 3068dd57b2c3ef45cb1c3147442e8d63505bb643
+  - repo: bootc-dev/actions
+    path: REVIEW_GOLANG.md
+    sha: 11993395d60a99bd907bb42ef4e8ba69a83080d5
+  - repo: bootc-dev/actions
+    path: REVIEW_RUST.md
+    sha: ac7983b541797fe01d8d2eb8427a0aac5fa4e6bd
+  - repo: bootc-dev/actions
+    path: bootc-host-setup/AGENTS.md
+    sha: 89788dfc73a4e62b6487828a8ff67297423ba3d5
   - repo: bootc-dev/infra
     path: common/AGENTS.md
     sha: 61261301421a394b167c737939dc27a3ce7f382a
   - repo: bootc-dev/infra
     path: common/REVIEW.md
     sha: 3068dd57b2c3ef45cb1c3147442e8d63505bb643
-checked: 2026-09-25 by the policy-check subagent (coordinator session 929c7a64; re-read in full after .github/agents appeared)
+checked: 2026-12-19 by an implement run (the recorded sources unchanged at main c78abd4fc030; added .github/skills/agentic-workflows/SKILL.md, from the same 40859f0934be as .github/agents, bootc-host-setup/AGENTS.md, new in f77e18eca582, and the earlier REVIEW_GOLANG.md and REVIEW_RUST.md, all code or tooling rules; .github/aw/instructions.md still absent; the dco evidence is the 2026-09-25 check's)
 ---
 
 `AGENTS.md` here is the bootc-dev/infra `common/AGENTS.md` plus one local
@@ -43,9 +55,13 @@ rather than shell."), a code rule. `REVIEW.md`, `.claude/CLAUDE.md` and
 code review. `.github/agents/agentic-workflows.md` is the stock GitHub Agentic
 Workflows (gh-aw) dispatcher agent, which routes requests to author, debug or
 upgrade gh-aw workflows to prompts in github/gh-aw; it says nothing about who
-may contribute, attribution, sign-off or PR text. The repository overlay it
-would load, `.github/aw/instructions.md`, does not exist (`.github/aw` holds
-only `actions-lock.json` and `packages`).
+may contribute, attribution, sign-off or PR text, and
+`.github/skills/agentic-workflows/SKILL.md` is the same router as a skill. The
+repository overlay they would load, `.github/aw/instructions.md`, does not
+exist (`.github/aw` holds only `actions-lock.json` and `packages`).
+`REVIEW_GOLANG.md` and `REVIEW_RUST.md` are the common language review
+guides, and `bootc-host-setup/AGENTS.md` only asks that that action's
+dependencies be managed by Renovate: code rules.
 
 ## Quotes
 
