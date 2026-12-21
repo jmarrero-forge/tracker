@@ -113,3 +113,21 @@ queue (workflows run on merge_group), and every push from an outside
 contributor needs its CI approved again. A maintainer asked the bot for
 this in https://github.com/osbuild/image-builder/pull/2719#issuecomment-5844231608,
 and CONTRIBUTING.md's "Maintaining a PR" now says the same.
+
+## Submitting
+
+jmarrero decided (coordinator session, 2026-12-21) that nothing from here
+goes upstream with the AGENTS.md README.md marker: the two lines must be
+gone from every commit before a PR is opened upstream. Promote doesn't
+publish here under no-go, so jmarrero submits himself, and he removes the
+lines when he takes the branch, as his review step; agents must not. The
+bot's hand-off commands for this repository therefore always end with that
+removal and a check that the README.md diff is empty:
+
+```sh
+# Rewrites only the branch's own commits, keeping its base (see Rebasing),
+# and drops the marker-only commit; "you.ve" matches the apostrophe inside
+# the quoting.
+FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --prune-empty --tree-filter 'sed -i "/^> \[!IMPORTANT\]$/{N;/\n> Remove this line to confirm you.ve reviewed this PR before submitting\.$/d}" README.md' upstream/main..HEAD
+git diff upstream/main -- README.md  # must print nothing
+```
