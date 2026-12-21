@@ -58,7 +58,8 @@
         "jmarrero-forge/ostree",
         "jmarrero-forge/chunkah",
         "jmarrero-forge/image-builder",
-        "jmarrero-forge/osbuild"
+        "jmarrero-forge/osbuild",
+        "jmarrero-forge/bootc-dev-actions"
       ]}},
   "promote": {
     "onApproval": true,

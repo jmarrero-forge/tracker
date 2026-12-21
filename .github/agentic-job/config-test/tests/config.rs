@@ -582,6 +582,7 @@ const REPOS: &[Repo] = &{
         midstream("jmarrero-forge/composefs-rs"), midstream("jmarrero-forge/bootc"), midstream("jmarrero-forge/bcvk"),
         midstream("jmarrero-forge/rpm-ostree"), midstream("jmarrero-forge/ostree"), midstream("jmarrero-forge/chunkah"),
         midstream("jmarrero-forge/image-builder"), midstream("jmarrero-forge/osbuild"),
+        midstream("jmarrero-forge/bootc-dev-actions"),
         midstream("jmarrero-forge/dracut-x"),
         // A fork without the topic is neither the organization's own nor a midstream.
         Repo { name: "jmarrero-forge/systemd", fork: true, topics: &[], origin: "" },
@@ -1382,6 +1383,7 @@ fn the_bounds_admit_each_repository_by_name_or_metadata() {
         ("jmarrero-forge/composefs-rs", MIDSTREAM), ("jmarrero-forge/bootc", MIDSTREAM), ("jmarrero-forge/bcvk", MIDSTREAM),
         ("jmarrero-forge/rpm-ostree", MIDSTREAM), ("jmarrero-forge/ostree", MIDSTREAM), ("jmarrero-forge/chunkah", MIDSTREAM),
         ("jmarrero-forge/image-builder", MIDSTREAM), ("jmarrero-forge/osbuild", MIDSTREAM),
+        ("jmarrero-forge/bootc-dev-actions", MIDSTREAM),
         ("jmarrero-forge/dracut-x", [false, true, false, false, true, true]),
         ("jmarrero-forge/systemd", NONE), ("jmarrero-bot/bootc", NONE),
         ("bootc-dev/bootc", [false, false, true, false, true, false]),
@@ -1392,7 +1394,7 @@ fn the_bounds_admit_each_repository_by_name_or_metadata() {
         let got = files.map(|file| admits(file, known(repo)));
         assert_eq!(got, expected, "{repo}: {files:?}");
     }
-    assert_eq!(REPOS.len(), 23, "every repository has a row above");
+    assert_eq!(REPOS.len(), 24, "every repository has a row above");
 }
 
 #[test]

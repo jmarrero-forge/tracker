@@ -8,7 +8,7 @@
 # organization rule, so a fork given the topic is fixed only once it is
 # named here too.
 hosts = ["github.com"]
-repos = ["jmarrero-forge/bootc", "jmarrero-forge/composefs-rs", "jmarrero-forge/bcvk", "jmarrero-forge/rpm-ostree", "jmarrero-forge/ostree", "jmarrero-forge/chunkah", "jmarrero-forge/image-builder", "jmarrero-forge/osbuild"]
+repos = ["jmarrero-forge/bootc", "jmarrero-forge/composefs-rs", "jmarrero-forge/bcvk", "jmarrero-forge/rpm-ostree", "jmarrero-forge/ostree", "jmarrero-forge/chunkah", "jmarrero-forge/image-builder", "jmarrero-forge/osbuild", "jmarrero-forge/bootc-dev-actions"]
 bases = ["main"]
 max_outputs = 3
 max_patch_bytes = 10485760
@@ -37,7 +37,7 @@ missing_data = { max = 1 }
 # branches of the forks themselves (upstream's note). midstream.toml, for
 # new pull requests, exempts it too.
 [unprotected_files]
-repos = ["jmarrero-forge/bootc", "jmarrero-forge/composefs-rs", "jmarrero-forge/bcvk", "jmarrero-forge/rpm-ostree", "jmarrero-forge/ostree", "jmarrero-forge/chunkah", "jmarrero-forge/image-builder", "jmarrero-forge/osbuild"]
+repos = ["jmarrero-forge/bootc", "jmarrero-forge/composefs-rs", "jmarrero-forge/bcvk", "jmarrero-forge/rpm-ostree", "jmarrero-forge/ostree", "jmarrero-forge/chunkah", "jmarrero-forge/image-builder", "jmarrero-forge/osbuild", "jmarrero-forge/bootc-dev-actions"]
 files = ["AGENTS.md", "README.md", "package.json", "bun.lockb",
   "bunfig.toml", "deno.json", "deno.jsonc", "deno.lock", "global.json",
   "NuGet.Config", "Directory.Packages.props", "mix.exs", "mix.lock",
