@@ -39,7 +39,7 @@ missing_data = { max = 1 }
 # stale-approval ruleset tracker#41 asked for: the forks run no Actions,
 # and his approval before promote.yml is the review.
 [unprotected_files]
-repos = ["jmarrero-forge/bootc", "jmarrero-forge/composefs-rs", "jmarrero-forge/bcvk", "jmarrero-forge/rpm-ostree", "jmarrero-forge/ostree", "jmarrero-forge/chunkah", "jmarrero-forge/image-builder", "jmarrero-forge/osbuild"]
+repos = ["jmarrero-forge/bootc", "jmarrero-forge/composefs-rs", "jmarrero-forge/bcvk", "jmarrero-forge/rpm-ostree", "jmarrero-forge/ostree", "jmarrero-forge/chunkah", "jmarrero-forge/image-builder", "jmarrero-forge/osbuild", "jmarrero-forge/bootc-dev-actions"]
 files = ["AGENTS.md", "README.md", "package.json", "bun.lockb",
   "bunfig.toml", "deno.json", "deno.jsonc", "deno.lock", "global.json",
   "NuGet.Config", "Directory.Packages.props", "mix.exs", "mix.lock",

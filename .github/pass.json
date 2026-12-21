@@ -11,6 +11,7 @@
     {"org": "jmarrero-forge", "forks": true},
     "jmarrero-forge/actions",
     "jmarrero-forge/agenthome",
+    "jmarrero-forge/seal-audit",
     "jmarrero-forge/homegit",
     "bootc-dev/bootc",
     "composefs/composefs-rs",
@@ -21,7 +22,8 @@
   "workRepositories": [
     "jmarrero-forge/tracker",
     "jmarrero-forge/actions",
-    "jmarrero-forge/agenthome"
+    "jmarrero-forge/agenthome",
+    "jmarrero-forge/seal-audit"
   ],
   "prices": {
     "claude-opus-5-5": {"input": 4.0, "cached_input": 0.20, "output": 20.0},
@@ -56,7 +58,8 @@
         "jmarrero-forge/ostree",
         "jmarrero-forge/chunkah",
         "jmarrero-forge/image-builder",
-        "jmarrero-forge/osbuild"
+        "jmarrero-forge/osbuild",
+        "jmarrero-forge/bootc-dev-actions"
       ]}},
   "promote": {
     "onApproval": true,

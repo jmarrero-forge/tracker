@@ -576,11 +576,13 @@ const REPOS: &[Repo] = &{
     [
         owned("jmarrero-forge/tracker"), owned_fork("jmarrero-forge/actions"),
         owned_fork("jmarrero-forge/agenthome"), owned_fork("jmarrero-forge/homegit"),
+        owned("jmarrero-forge/seal-audit"),
         // A new repository of the organization is no target until named.
         owned("jmarrero-forge/new-tool-x"),
         midstream("jmarrero-forge/composefs-rs"), midstream("jmarrero-forge/bootc"), midstream("jmarrero-forge/bcvk"),
         midstream("jmarrero-forge/rpm-ostree"), midstream("jmarrero-forge/ostree"), midstream("jmarrero-forge/chunkah"),
         midstream("jmarrero-forge/image-builder"), midstream("jmarrero-forge/osbuild"),
+        midstream("jmarrero-forge/bootc-dev-actions"),
         midstream("jmarrero-forge/dracut-x"),
         // A fork without the topic is neither the organization's own nor a midstream.
         Repo { name: "jmarrero-forge/systemd", fork: true, topics: &[], origin: "" },
@@ -1277,8 +1279,8 @@ fn the_midstream_bounds_are_the_others_without_ready_when_complete_and_dispatch_
             .collect()
     };
     assert_eq!((repos("midstream.toml"), rules("midstream.toml")), (vec![], vec![midstream_rule()]));
-    // Ours names its own repositories: all but tracker are GitHub forks.
-    assert_eq!((repos("dispatch.toml").len(), rules("dispatch.toml")), (4, vec![]));
+    // Ours names its own repositories: all but tracker and seal-audit are GitHub forks.
+    assert_eq!((repos("dispatch.toml").len(), rules("dispatch.toml")), (5, vec![]));
     // midstream-fix.toml names only midstreams: agent-board's --fix-bounds reads no rule.
     assert!(rules("midstream-fix.toml").is_empty() && rules("fix.toml").is_empty());
     for repo in repos("midstream-fix.toml") {
@@ -1376,10 +1378,12 @@ fn the_bounds_admit_each_repository_by_name_or_metadata() {
     for (repo, expected) in [
         ("jmarrero-forge/tracker", OWNED), ("jmarrero-forge/actions", OWNED),
         ("jmarrero-forge/agenthome", OWNED), ("jmarrero-forge/homegit", OWNED),
+        ("jmarrero-forge/seal-audit", OWNED),
         ("jmarrero-forge/new-tool-x", NONE),
         ("jmarrero-forge/composefs-rs", MIDSTREAM), ("jmarrero-forge/bootc", MIDSTREAM), ("jmarrero-forge/bcvk", MIDSTREAM),
         ("jmarrero-forge/rpm-ostree", MIDSTREAM), ("jmarrero-forge/ostree", MIDSTREAM), ("jmarrero-forge/chunkah", MIDSTREAM),
         ("jmarrero-forge/image-builder", MIDSTREAM), ("jmarrero-forge/osbuild", MIDSTREAM),
+        ("jmarrero-forge/bootc-dev-actions", MIDSTREAM),
         ("jmarrero-forge/dracut-x", [false, true, false, false, true, true]),
         ("jmarrero-forge/systemd", NONE), ("jmarrero-bot/bootc", NONE),
         ("bootc-dev/bootc", [false, false, true, false, true, false]),
@@ -1390,7 +1394,7 @@ fn the_bounds_admit_each_repository_by_name_or_metadata() {
         let got = files.map(|file| admits(file, known(repo)));
         assert_eq!(got, expected, "{repo}: {files:?}");
     }
-    assert_eq!(REPOS.len(), 22, "every repository has a row above");
+    assert_eq!(REPOS.len(), 24, "every repository has a row above");
 }
 
 #[test]
@@ -1903,12 +1907,12 @@ fn the_pass_follows_our_repositories_only() {
     let org = json!({"org": "jmarrero-forge", "forks": true});
     assert_eq!(
         pass["follow"],
-        json!([org.clone(), "jmarrero-forge/actions", "jmarrero-forge/agenthome", "jmarrero-forge/homegit",
+        json!([org.clone(), "jmarrero-forge/actions", "jmarrero-forge/agenthome", "jmarrero-forge/seal-audit", "jmarrero-forge/homegit",
                "bootc-dev/bootc", "composefs/composefs-rs", "coreos/rpm-ostree", "ostreedev/ostree", "coreos/chunkah"])
     );
     assert_eq!(
         pass["workRepositories"],
-        json!(["jmarrero-forge/tracker", "jmarrero-forge/actions", "jmarrero-forge/agenthome"])
+        json!(["jmarrero-forge/tracker", "jmarrero-forge/actions", "jmarrero-forge/agenthome", "jmarrero-forge/seal-audit"])
     );
     // As upstream's: a merge in a followed upstream stays the operator's
     // through ownSpaceOnly, not noMerge.

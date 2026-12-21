@@ -24,7 +24,7 @@ hosts = ["github.com"]
 # pull requests drafts.
 # Names, not a rule: the pass also reads this file (poll.yml's
 # `--fix-bounds`), and agent-board's reader at its pin refuses a rule.
-repos = ["jmarrero-forge/tracker", "jmarrero-forge/actions", "jmarrero-forge/agenthome", "jmarrero-forge/homegit", "bootc-dev/*", "composefs/composefs-rs", "coreos/rpm-ostree", "ostreedev/ostree", "coreos/chunkah"]
+repos = ["jmarrero-forge/tracker", "jmarrero-forge/actions", "jmarrero-forge/agenthome", "jmarrero-forge/seal-audit", "jmarrero-forge/homegit", "bootc-dev/*", "composefs/composefs-rs", "coreos/rpm-ostree", "ostreedev/ostree", "coreos/chunkah"]
 bases = ["main"]
 max_outputs = 3
 max_patch_bytes = 10485760
